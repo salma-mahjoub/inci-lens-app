@@ -1,0 +1,43 @@
+{
+  "name": "inci-lens-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "icons": "pwa-assets-generator && mv -f assets/*.png assets/favicon.ico public/",
+    "e2e": "playwright test",
+    "lighthouse": "VITE_USE_MOCK=true npm run build -- --outDir dist-mock && lhci autorun"
+  },
+  "dependencies": {
+    "@gradio/client": "^2.9.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.3",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "vitest-axe": "^0.1.0"
+  }
+}
