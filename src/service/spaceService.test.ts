@@ -37,18 +37,18 @@ describe('createSpaceService', () => {
     expect(analysis).toEqual(sampleAnalysis)
   })
 
-  test('a GPU quota error means the service is busy', async () => {
+  test('a GPU quota error means the daily limit is reached', async () => {
     const { service } = serviceWith(async () => {
       throw new Error('ZeroGPU quota exceeded: Space app has reached its GPU limit')
     })
-    expect(await kindOf(service.analyze(photo))).toBe('busy')
+    expect(await kindOf(service.analyze(photo))).toBe('limit')
   })
 
-  test('the anonymous ZeroGPU runs limit means the service is busy', async () => {
+  test('the anonymous ZeroGPU runs limit means the daily limit is reached', async () => {
     const { service } = serviceWith(async () => {
       throw new Error('You have exceeded your ZeroGPU runs limit. Authenticate with a token.')
     })
-    expect(await kindOf(service.analyze(photo))).toBe('busy')
+    expect(await kindOf(service.analyze(photo))).toBe('limit')
   })
 
   test('a daily quota error is not worth retrying, a full queue is', async () => {
@@ -73,7 +73,7 @@ describe('createSpaceService', () => {
     const { service } = serviceWith(async () => {
       throw { type: 'status', message: 'You have exceeded your GPU quota' }
     })
-    expect(await kindOf(service.analyze(photo))).toBe('busy')
+    expect(await kindOf(service.analyze(photo))).toBe('limit')
   })
 
   test('a failed fetch means offline', async () => {

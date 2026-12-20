@@ -1,4 +1,4 @@
-export type ServiceErrorKind = 'busy' | 'offline' | 'other'
+export type ServiceErrorKind = 'busy' | 'limit' | 'offline' | 'other'
 
 export class ServiceError extends Error {
   readonly kind: ServiceErrorKind

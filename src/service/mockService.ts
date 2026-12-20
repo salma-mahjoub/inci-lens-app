@@ -35,6 +35,8 @@ export function createMockService(delayMs = 4000, search = () => location.search
           return NOT_FOUND
         case 'busy':
           throw new ServiceError('busy')
+        case 'limit':
+          throw new ServiceError('limit')
         case 'offline':
           throw new ServiceError('offline')
         case 'error':

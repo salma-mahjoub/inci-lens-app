@@ -62,6 +62,17 @@ describe('App', () => {
     expect(await screen.findByText(text.en.errBusyTitle)).toBeInTheDocument()
   })
 
+  test('the daily limit shows its own screen', async () => {
+    renderApp(
+      serviceReturning(async () => {
+        throw new ServiceError('limit')
+      }),
+    )
+    await choosePhoto()
+    expect(await screen.findByText(text.en.errLimitTitle)).toBeInTheDocument()
+    expect(screen.getByText(text.en.errLimitBody)).toBeInTheDocument()
+  })
+
   test('an analysis without a list shows the no-list screen', async () => {
     renderApp(serviceReturning(async () => ({ ...sampleAnalysis, found: false })))
     await choosePhoto()

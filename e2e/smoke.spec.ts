@@ -40,3 +40,9 @@ test('a photo without a list shows the tips', async ({ page }) => {
   await page.getByTestId('file-gallery').setInputFiles(photo)
   await expect(page.getByText('No ingredient list found')).toBeVisible()
 })
+
+test('the daily limit shows its own message', async ({ page }) => {
+  await page.goto('/?mock=limit')
+  await page.getByTestId('file-gallery').setInputFiles(photo)
+  await expect(page.getByText('Daily limit reached')).toBeVisible()
+})

@@ -13,7 +13,7 @@ import { sampleAnalysis } from './service/fixtures'
 import type { ErrorKind } from './state'
 
 const LANGUAGES: Language[] = ['en', 'fr']
-const ERRORS: ErrorKind[] = ['noList', 'busy', 'offline', 'other']
+const ERRORS: ErrorKind[] = ['noList', 'busy', 'limit', 'offline', 'other']
 
 const inMain = (node: React.ReactNode) => <main>{node}</main>
 

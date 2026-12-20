@@ -10,6 +10,7 @@ interface ErrorViewProps {
 const KEYS: Record<ErrorKind, [TextKey, TextKey]> = {
   noList: ['errNoListTitle', 'errNoListBody'],
   busy: ['errBusyTitle', 'errBusyBody'],
+  limit: ['errLimitTitle', 'errLimitBody'],
   offline: ['errOfflineTitle', 'errOfflineBody'],
   other: ['errOtherTitle', 'errOtherBody'],
 }
