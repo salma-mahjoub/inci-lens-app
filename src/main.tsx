@@ -4,9 +4,12 @@ import './styles/tokens.css'
 import './styles/global.css'
 import './styles/app.css'
 import App from './App.tsx'
+import { hideSplash } from './splash'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+
+hideSplash(document, performance.now())

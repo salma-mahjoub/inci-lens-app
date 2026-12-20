@@ -218,6 +218,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>inci-lens</title>
     <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        transition: opacity 450ms ease;
+      }
+      #splash.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
       .splash {
         position: fixed;
         inset: 0;
@@ -259,7 +269,7 @@
     </style>
   </head>
   <body>
-    <div id="root">
+    <div id="splash" aria-hidden="true">
       <div class="splash">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
           <g
@@ -288,6 +298,7 @@
         <span>inci-lens</span>
       </div>
     </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -5,10 +5,14 @@ const html = readFileSync('index.html', 'utf8')
 
 describe('launch screen', () => {
   test('the page itself shows the logo and name before any script runs', () => {
-    const root = html.slice(html.indexOf('<div id="root">'), html.indexOf('</div>\n    <script'))
-    expect(root).toContain('class="splash"')
-    expect(root).toContain('<svg')
-    expect(root).toContain('inci-lens')
+    const start = html.indexOf('<div id="splash"')
+    expect(start).toBeGreaterThan(-1)
+    expect(start).toBeLessThan(html.indexOf('<div id="root">'))
+    const splash = html.slice(start, html.indexOf('<div id="root">'))
+    expect(splash).toContain('class="splash"')
+    expect(splash).toContain('<svg')
+    expect(splash).toContain('inci-lens')
+    expect(splash).toContain('aria-hidden="true"')
   })
 
   test('the splash is styled in the page, in the brand colour', () => {
