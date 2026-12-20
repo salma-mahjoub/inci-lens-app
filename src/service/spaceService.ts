@@ -34,10 +34,9 @@ function toServiceError(error: unknown): ServiceError {
   if (FETCH_FAILURE.test(message)) {
     return new ServiceError('offline', message)
   }
-  if (
-    /quota|gpu limit|queue is full|too many requests|could not resolve app config/i.test(message)
-  ) {
-    return new ServiceError('busy', message)
+  if (/quota|gpu limit|runs limit/i.test(message)) return new ServiceError('busy', message, false)
+  if (/queue is full|too many requests|could not resolve app config/i.test(message)) {
+    return new ServiceError('busy', message, true)
   }
   return new ServiceError('other', message)
 }

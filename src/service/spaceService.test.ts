@@ -44,6 +44,31 @@ describe('createSpaceService', () => {
     expect(await kindOf(service.analyze(photo))).toBe('busy')
   })
 
+  test('the anonymous ZeroGPU runs limit means the service is busy', async () => {
+    const { service } = serviceWith(async () => {
+      throw new Error('You have exceeded your ZeroGPU runs limit. Authenticate with a token.')
+    })
+    expect(await kindOf(service.analyze(photo))).toBe('busy')
+  })
+
+  test('a daily quota error is not worth retrying, a full queue is', async () => {
+    const quota = serviceWith(async () => {
+      throw new Error('You have exceeded your ZeroGPU runs limit')
+    })
+    const queue = serviceWith(async () => {
+      throw new Error('Could not resolve app config. (received status 503)')
+    })
+    const retryable = async (promise: Promise<unknown>) => {
+      try {
+        await promise
+      } catch (error) {
+        return (error as ServiceError).retryable
+      }
+    }
+    expect(await retryable(quota.service.analyze(photo))).toBe(false)
+    expect(await retryable(queue.service.analyze(photo))).toBe(true)
+  })
+
   test('errors that are plain objects with a message are read too', async () => {
     const { service } = serviceWith(async () => {
       throw { type: 'status', message: 'You have exceeded your GPU quota' }

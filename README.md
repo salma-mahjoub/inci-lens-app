@@ -10,6 +10,14 @@ phone), works in the browser and installs to the home screen.
 It says what an ingredient does in a product. It never says whether a product is good or bad for
 you, and it is not medical or allergy advice.
 
+<p align="center">
+  <img src="docs/images/home-light.png" width="240" alt="Home screen, light theme">
+  <img src="docs/images/result-light.png" width="240" alt="Result for a real shampoo label, light theme">
+  <img src="docs/images/home-dark.png" width="240" alt="Home screen, dark theme">
+</p>
+
+Screenshots: a real call to the public service, with a photo from Open Beauty Facts (CC BY-SA).
+
 ## How it works
 
 ```
@@ -64,7 +72,8 @@ your language choice, in your browser. Nothing is tracked.
 
 The reading is wrong on blurry, small or curved labels, so the app always shows the text it read
 and reminds you to check the label. The free analysis service is shared: it can be asleep (the
-first photo may take a minute) or busy.
+first photo may take a minute) and each visitor without a Hugging Face account has a small daily
+number of analyses, after which the app says the service is busy.
 
 ## Licence and credits
 
