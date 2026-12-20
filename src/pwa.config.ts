@@ -8,7 +8,7 @@ export const pwaManifest = {
   start_url: '/',
   scope: '/',
   theme_color: '#5e1941',
-  background_color: '#fbf9fa',
+  background_color: '#5e1941',
   icons: [
     { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
     { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -26,6 +26,8 @@ export const pwaOptions: Partial<VitePWAOptions> = {
   manifest: pwaManifest,
   workbox: {
     globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+    // iPhone fetches its launch images from the server itself; they must not weigh on the install.
+    globIgnores: ['**/apple-splash-*'],
     navigateFallback: '/index.html',
   },
 }
