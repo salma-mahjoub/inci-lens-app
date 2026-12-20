@@ -10,13 +10,16 @@ phone), works in the browser and installs to the home screen.
 It says what an ingredient does in a product. It never says whether a product is good or bad for
 you, and it is not medical or allergy advice.
 
-<p align="center">
-  <img src="docs/images/home-light.png" width="240" alt="Home screen, light theme">
-  <img src="docs/images/result-light.png" width="240" alt="Result for a real shampoo label, light theme">
-  <img src="docs/images/home-dark.png" width="240" alt="Home screen, dark theme">
-</p>
+<table>
+  <tr>
+    <td valign="top"><img src="docs/images/phone-home-light.jpg" width="190" alt="Home screen, light theme"></td>
+    <td valign="top"><img src="docs/images/phone-home-dark.jpg" width="190" alt="Home screen, dark theme"></td>
+    <td valign="top"><img src="docs/images/phone-analysing.jpg" width="190" alt="Analysis in progress on a photo of a shampoo label"></td>
+    <td valign="top"><img src="docs/images/phone-result.jpg" width="190" alt="Result: the ingredient list found on the photo and each ingredient with what it does"></td>
+  </tr>
+</table>
 
-Screenshots: a real call to the public service, with a photo from Open Beauty Facts (CC BY-SA).
+Screenshots taken on a phone, with the public analysis service.
 
 ## How it works
 
